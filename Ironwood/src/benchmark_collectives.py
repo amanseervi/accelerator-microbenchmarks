@@ -215,7 +215,9 @@ def psum_benchmark(
       "--xla_tpu_pad_operations_input_tiles=true",
       "--xla_tpu_sparse_core_all_reduce_offload_min_size_in_bytes=0",
       "--xla_tpu_use_tc_device_shape_on_sc=true",
-      f"--xla_tpu_dvfs_p_state={GLOBAL_PSTATE}",
+      "--xla_tpu_dvfs_p_state=3",
+      "--xla_tpu_enable_sparse_core_collective_offload_reduce_scatter=true",
+      "--xla_tpu_scoped_vmem_limit_kib=65536",
   ]
   os.environ["LIBTPU_INIT_ARGS"] = " ".join(libtpu_init_args)
   mesh = create_mesh(ici_size, mesh_shape)
